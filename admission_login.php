@@ -47,6 +47,11 @@
                                 <span class="text-sm font-medium text-blue-100">500+ New applicants today</span>
                             </div>
                         </div>
+                        <!-- API Data Section -->
+                        <div class="relative z-10 mt-12 p-4 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20">
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-2">Latest Announcement</h4>
+                            <p id="announcement-text" class="text-sm text-blue-50 italic">Loading latest news...</p>
+                        </div>
                         <!-- Decorative Circle -->
                         <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500 rounded-full opacity-20"></div>
                     </div>
@@ -57,6 +62,18 @@
                             <h2 class="text-3xl font-bold text-slate-800 tracking-tight">Welcome Back</h2>
                             <p class="text-slate-500 mt-2">Login to your student dashboard</p>
                         </div>
+
+                        <?php if(isset($_GET['error']) && $_GET['error'] == 'notfound'): ?>
+                            <div class="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium">
+                                Account not found or invalid credentials.
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if(isset($_GET['signup']) && $_GET['signup'] == 'success'): ?>
+                            <div class="mb-4 p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium">
+                                Application submitted successfully! Please login.
+                            </div>
+                        <?php endif; ?>
 
                         <form action="process_login.php" method="POST">
                             <div class="mb-4">
@@ -97,5 +114,18 @@
     </div>
 </div>
 
+<script>
+    // Fetching announcement from a public API (Example: JSONPlaceholder)
+    async function fetchAnnouncement() {
+        try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+            const data = await response.json();
+            document.getElementById('announcement-text').textContent = data.title;
+        } catch (error) {
+            document.getElementById('announcement-text').textContent = "Welcome to the 2024 Academic Session.";
+        }
+    }
+    fetchAnnouncement();
+</script>
 </body>
 </html>

@@ -61,6 +61,12 @@
                             <p class="text-slate-500 mt-2">Submit your details for the academic year 2024-25</p>
                         </div>
 
+                        <?php if(isset($_GET['error']) && $_GET['error'] == 'exists'): ?>
+                            <div class="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium">
+                                This email is already registered. Please login instead.
+                            </div>
+                        <?php endif; ?>
+
                         <form id="registrationForm" action="process_registration.php" method="POST">
                             <div class="row">
                                 <div class="col-md-12 mb-4">
@@ -85,10 +91,7 @@
                                     <label for="course" class="form-label font-semibold text-slate-700 text-sm">Preferred Course</label>
                                     <select class="form-select p-3 bg-slate-50 border-slate-200 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-all rounded-xl" id="course" name="course" required>
                                         <option value="" selected disabled>Select a course</option>
-                                        <option value="cs">Computer Science</option>
-                                        <option value="ba">Business Administration</option>
-                                        <option value="eng">Engineering</option>
-                                        <option value="art">Fine Arts</option>
+                                        <!-- Courses will be loaded via API -->
                                     </select>
                                 </div>
 
@@ -126,6 +129,24 @@
 </div>
 
 <script>
+    // API Data Fetch: Load courses dynamically
+    document.addEventListener('DOMContentLoaded', async () => {
+        const courseSelect = document.getElementById('course');
+        try {
+            const response = await fetch('api_get_courses.php');
+            const courses = await response.json();
+            
+            courses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = course.id;
+                option.textContent = course.name;
+                courseSelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error('Error fetching courses:', error);
+        }
+    });
+
     document.getElementById('registrationForm').addEventListener('submit', function(e) {
         const password = document.getElementById('password');
         const confirmPassword = document.getElementById('confirm_password');
